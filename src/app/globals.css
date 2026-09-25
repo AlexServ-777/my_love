@@ -1,26 +1,431 @@
 @import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --ink: #f6f5ff;
+    --muted: #b8b6db;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+    box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    color: var(--ink);
+    background: #08091d;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.date-app {
+    min-height: 100svh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 30px;
+    position: relative;
+    padding: 44px 20px;
+    isolation: isolate;
+    background: radial-gradient(circle at 50% 0%, #34337a 0, #151636 33%, #08091d 76%);
+}
+
+.date-app::before,
+.date-app::after {
+    content: "";
+    width: 360px;
+    height: 360px;
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: .38;
+}
+
+.date-app::before {
+    background: #6754e8;
+    top: -220px;
+    left: 10%;
+}
+
+.date-app::after {
+    background: #de5ee6;
+    bottom: -280px;
+    right: 4%;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .5;
+    background-image: radial-gradient(#c5beff 1px, transparent 1px), radial-gradient(#fff 1px, transparent 1px);
+    background-position: 15% 21%, 83% 71%;
+    background-size: 113px 113px, 169px 169px;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #d4ceff;
+    font-size: 10px;
+    letter-spacing: .32em;
+    font-weight: 700;
+}
+
+.card {
+    width: min(100%, 460px);
+    min-height: 460px;
+    padding: 34px 35px 31px;
+    text-align: center;
+    border: 1px solid rgba(195, 188, 255, .2);
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(39, 39, 85, .72), rgba(18, 18, 52, .86));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .13), 0 20px 70px rgba(0, 0, 0, .35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cats {
+    height: 105px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: end;
+    margin-bottom: 5px;
+}
+
+.cat {
+    font-size: 63px;
+    line-height: 1;
+    filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .25));
+    transform-origin: bottom center;
+}
+
+.cat-left {
+    transform: rotate(-9deg);
+}
+
+.cat-right {
+    transform: rotate(8deg) scaleX(-1);
+}
+
+.sparkle {
+    position: absolute;
+    color: #d3c4ff;
+    text-shadow: 0 0 16px #c597ff;
+}
+
+.one {
+    top: 8px;
+    left: 30%;
+}
+
+.two {
+    top: 24px;
+    right: 26%;
+    font-size: 11px;
+}
+
+h1,
+h2 {
+    margin: 0;
+    letter-spacing: -.07em;
+    line-height: .91;
+    font-weight: 800;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, .18);
+}
+
+h1 {
+    font-size: clamp(51px, 10vw, 68px);
+}
+
+h2 {
+    font-size: clamp(40px, 9vw, 54px);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 15px 0 25px;
+}
+
+.actions {
+    width: min(100%, 305px);
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+}
+
+.yes-button,
+.no-button {
+    min-height: 48px;
+    width: 100%;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.yes-button {
+    border: 1px solid #e6e0ff;
+    color: #292657;
+    background: linear-gradient(90deg, #c6bbff, #f0e7ff, #bbb1ff);
+    box-shadow: 0 0 0 4px rgba(183, 166, 255, .08), 0 8px 28px rgba(162, 135, 255, .4);
+    font-weight: 700;
+}
+
+.yes-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 0 5px rgba(183, 166, 255, .13), 0 12px 32px rgba(162, 135, 255, .5);
+}
+
+.yes-button span {
+    color: #e357a4;
+    margin-left: 6px;
+}
+
+.no-button {
+    width: 88%;
+    color: #cfccf1;
+    border: 1px solid rgba(190, 184, 255, .38);
+    background: rgba(45, 43, 96, .32);
+    font-size: 12px;
+}
+
+.hint {
+    margin: 18px 0 0;
+}
+
+footer {
+    color: #77749b;
+    font-size: 10px;
+    letter-spacing: .06em;
+}
+
+.processing {
+    min-height: 440px;
+}
+
+.loading-cat {
+    font-size: 66px;
+    z-index: 1;
+    animation: float 1.9s ease-in-out infinite;
+}
+
+.orbit {
+    height: 88px;
+    width: 88px;
+    margin-top: -76px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: #dacfff;
+    border-right-color: #7c70f2;
+    animation: spin 1.1s linear infinite;
+}
+
+.processing h2 {
+    margin-top: 23px;
+    font-size: 37px;
+}
+
+.checklist {
+    width: min(100%, 315px);
+    padding: 13px 16px;
+    border: 1px solid rgba(184, 175, 255, .26);
+    border-radius: 12px;
+    text-align: left;
+    background: rgba(58, 54, 130, .36);
+}
+
+.checklist div {
+    min-height: 23px;
+    color: #77749e;
+    font: 10px/23px monospace;
+    transition: color .25s;
+}
+
+.checklist div.checked {
+    color: #dedaff;
+}
+
+.checklist span {
+    display: inline-block;
+    width: 22px;
+    color: #a99cff;
+    font-weight: bold;
+}
+
+.celebration {
+    font-size: 59px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 12px 13px rgba(0, 0, 0, .2));
+}
+
+.celebration span {
+    color: #ef77b4;
+    font-size: 38px;
+    vertical-align: middle;
+}
+
+.success-copy {
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.success .yes-button {
+    max-width: 270px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-7px) rotate(-3deg);
+    }
+}
+
+@media (max-width: 460px) {
+    .date-app {
+        padding: 30px 15px;
+        gap: 21px;
+    }
+
+    .card {
+        min-height: 450px;
+        padding: 28px 23px;
+        border-radius: 24px;
+    }
+
+    .cats {
+        height: 95px;
+    }
+
+    .cat {
+        font-size: 56px;
+    }
+}
+
+.payment {
+    min-height: 630px;
+    padding-top: 29px;
+    padding-bottom: 25px;
+}
+
+.lock {
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.payment-title {
+    font-size: clamp(27px, 7vw, 36px);
+    letter-spacing: -.055em;
+}
+
+.payment-subtitle {
+    margin: 9px 0 15px;
+}
+
+.price-row {
+    width: min(100%);
+    padding: 10px 3px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-bottom: 1px solid rgba(190, 184, 255, .23);
+    color: #bcb9de;
+    font-size: 11px;
+}
+
+.price-row strong {
+    color: #fff;
+    font-size: 27px;
+    letter-spacing: -.07em;
+}
+
+.details {
+    width: min(100%);
+    padding: 11px 0 10px;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    gap: 5px;
+    text-align: left;
+    color: #cbc8ea;
+    font-size: 10px;
+}
+
+.details span {
+    color: #9d93ff;
+    display: inline-block;
+    width: 21px;
+    font-weight: 700;
+}
+
+.payment-form {
+    width: min(100%);
+    display: grid;
+    gap: 9px;
+    text-align: left;
+}
+
+.payment-form label {
+    color: #aaa7d0;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .09em;
+}
+
+.payment-form input {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    height: 35px;
+    border-radius: 7px;
+    border: 1px solid rgba(185, 178, 255, .3);
+    outline: none;
+    background: rgba(46, 43, 104, .43);
+    color: #f7f5ff;
+    padding: 0 10px;
+    font-size: 10px;
+    letter-spacing: .04em;
+}
+
+.payment-form input:focus {
+    border-color: #b9adff;
+    box-shadow: 0 0 0 3px rgba(153, 137, 255, .13);
+}
+
+.payment-form input::placeholder {
+    color: #77749f;
+}
+
+.payment-form>div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.payment-form .yes-button {
+    margin-top: 3px;
+    min-height: 42px;
+    font-size: 12px;
+}
+
+.secure {
+    color: #77749c;
+    margin: 10px 0 0;
+    font-size: 8px;
 }

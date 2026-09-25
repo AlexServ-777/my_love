@@ -1,0 +1,108 @@
+
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useLoveStore } from "./store";
+import Payment from "./components/payment";
+
+
+const steps = [
+  "validando compatibilidad...",
+  "generando plan de cita...",
+  "relajando la situacion...",
+  "activando protocolo gatos 🐈",
+  "confirmando felicidad..."];
+
+const messagesClicks = [
+  "No te preocupes, no hay respuesta incorrecta",
+  "Upss, No es posible eso.",
+  "En serio?",
+  "No es opcional.",
+  "Ultima Oportunidad!",
+];
+
+export default function Cita() {
+  const { screen, changeScreen } = useLoveStore();
+  const name_love = atob(useSearchParams()?.get('content') ?? '');
+  const [mssgClick, setMssgClick] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [noPosition, setNoPosition] = useState(100);
+
+  const reloadBtn = () => {
+    changeScreen("question");
+    setMssgClick(0);
+    setNoPosition(100);
+  }
+  useEffect(() => {
+    if (screen !== "processing") return;
+    const timer = window.setInterval(() => setProgress((current) => {
+      if (current >= steps.length) { window.clearInterval(timer); window.setTimeout(() => changeScreen("payment"), 450); return current; }
+      return current + 1;
+    }), 750);
+    return () => window.clearInterval(timer);
+  }, [screen]);
+
+  const dodgeNo = () => {
+    setNoPosition(noPosition - 20);
+    setMssgClick(mssgClick + 1);
+  }
+  const acceptDate = () => { setProgress(0); changeScreen("processing"); };
+
+  return <main className="date-app">
+    <div className="stars" aria-hidden="true" />
+    <p className="eyebrow">INVITACIÓN ESPECIAL</p>
+    <section className={`card ${screen}`} aria-live="polite">
+      {screen === "question" && <>
+        <div className="cats" aria-hidden="true">
+          <span className="cat cat-left">🐈</span><span className="sparkle one">✦</span>
+          <span className="cat cat-right">🐱</span><span className="sparkle two">✦</span>
+        </div>
+        <h1 className="text-fuchsia-600">
+          {name_love}
+        </h1>
+        <h1>¿Quieres<br />una cita?</h1>
+        <p className="subtitle">Solo puedes responder 1 vez</p>
+        <div className="actions">
+          <button className="yes-button select-none" onClick={acceptDate}>
+            Sí, quiero <span>♡</span>
+          </button>
+
+          <button
+            className={`no-button select-none transform`} onClick={dodgeNo}
+            style={{ transform: `scale(${noPosition}%)` }}>
+            No, gracias
+          </button>
+        </div>
+        <p className="text-sm my-5">{messagesClicks[mssgClick]}</p>
+      </>}
+      {screen === "processing" && <>
+        <div className="loading-cat" aria-hidden="true">🐱</div><div className="orbit" aria-hidden="true" />
+        <h2>Procesando...</h2><p className="subtitle">un segundo, esto es importante</p>
+        <div className="checklist">
+          {steps.map((step, index) => <div className={index < progress ? "checked !text-emerald-500" : ""} key={step}>
+            <span className={index < progress ? "checked !text-emerald-500" : "text-white"}>{index < progress ? "✓" : "·"}</span>{step}</div>)}
+        </div>
+      </>}
+      {screen === "payment" && <>
+        <Payment />
+      </>}
+      {screen === "success" && <>
+        <div className="celebration" aria-hidden="true">
+          🐱 <span>♡</span> 🐈
+        </div>
+        <h2>Es una cita!</h2>
+        <p className="subtitle success-copy">
+          Si me aceptaste la cita, puedes cerrar esta pagina 😄.
+          <br />
+          Si la rechazaste. Felicidades fuiste infectada por una ransomware!.
+          <br />
+          Na mentira 😜</p>
+        <button className="yes-button p-1" onClick={reloadBtn}>
+          Volver a empezar (Por si cambiaste de opinion.)<span>↻</span>
+        </button>
+      </>}
+    </section>
+    <footer>hecho con cariño, especialmente para ti.</footer>
+  </main>
+}
