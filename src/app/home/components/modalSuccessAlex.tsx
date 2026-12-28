@@ -13,14 +13,14 @@ export default function ModalSuccessAlex({ onClose }: { onClose: () => void }) {
     }
 
     return (
-        <div className="h-screen w-screen
+        <div className="h-screen w-screen px-5
         flex justify-center items-center
          bg-black/60 backdrop-blur-[10PX] fixed z-999 top-0 left-0"
             onClick={onClose}>
             <section onClick={(e) => e.stopPropagation()}
                 className="flex flex-col gap-5">
                 <h1 className="bi bi-chat-heart"></h1>
-                <span>Mandame un whatsapp de que quisieras ir a comer 😋.</span>
+                <span>Escribele al whatsapp para quedar mejor.</span>
 
                 <button onClick={handleOk} className="
                 yes-button space-x-1

@@ -2,13 +2,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLoveStore } from "./store";
 import Payment from "./components/payment";
+import Bienvenida from "./components/bienvenida";
 
 
 const steps = [
-  "validando compatibilidad...",
+  "validando que seas real...",
   "generando plan de cita...",
   "relajando la situacion...",
   "activando protocolo gatos 🐈",
@@ -28,6 +29,15 @@ export default function Cita() {
   const [mssgClick, setMssgClick] = useState(0);
   const [progress, setProgress] = useState(0);
   const [noPosition, setNoPosition] = useState(100);
+
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const play = async () => {
+    await audioRef.current?.play();
+    setPlaying(true);
+    changeScreen('question');
+  };
 
   const reloadBtn = () => {
     changeScreen("question");
@@ -50,9 +60,14 @@ export default function Cita() {
   const acceptDate = () => { setProgress(0); changeScreen("processing"); };
 
   return <main className="date-app">
+    <audio ref={audioRef} src={'/comenzar_de_nuevo.mp3'} className="hidden" />
     <div className="stars" aria-hidden="true" />
     <p className="eyebrow">INVITACIÓN ESPECIAL</p>
     <section className={`card ${screen}`} aria-live="polite">
+      {screen === 'start' &&
+        <>
+          <Bienvenida nextPage={play} />
+        </>}
       {screen === "question" && <>
         <div className="cats" aria-hidden="true">
           <span className="cat cat-left">🐈</span><span className="sparkle one">✦</span>

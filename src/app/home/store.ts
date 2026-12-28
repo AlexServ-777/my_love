@@ -1,12 +1,12 @@
 import { create } from "zustand";
 
-type Screen = "question" | "processing" | "payment" | "success";
+type Screen = "start" | "question" | "processing" | "payment" | "success";
 
 interface store {
     screen: Screen,
     changeScreen: (screen: Screen) => void
 }
 export const useLoveStore = create<store>((set) => ({
-    screen: 'question',
+    screen: 'start',
     changeScreen: (screen) => set({ screen })
 }))
