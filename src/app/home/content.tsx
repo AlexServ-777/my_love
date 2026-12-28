@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLoveStore } from "./store";
 import Payment from "./components/payment";
 import Bienvenida from "./components/bienvenida";
+import PlansCita from "./components/plans";
 
 
 const steps = [
@@ -13,7 +14,7 @@ const steps = [
   "generando plan de cita...",
   "relajando la situacion...",
   "activando protocolo gatos 🐈",
-  "confirmando felicidad..."];
+  "confirmando que estes feliz..."];
 
 const messagesClicks = [
   "No te preocupes, no hay respuesta incorrecta",
@@ -40,7 +41,7 @@ export default function Cita() {
   };
 
   const reloadBtn = () => {
-    changeScreen("question");
+    changeScreen("start");
     setMssgClick(0);
     setNoPosition(100);
   }
@@ -100,8 +101,9 @@ export default function Cita() {
         </div>
       </>}
       {screen === "payment" && <>
-        <Payment />
+        <Payment nextPage={() => changeScreen('plans')} />
       </>}
+      {screen === "plans" && <PlansCita nextPage={() => changeScreen("success")} />}
       {screen === "success" && <>
         <div className="celebration" aria-hidden="true">
           🐱 <span>♡</span> 🐈
@@ -110,14 +112,17 @@ export default function Cita() {
         <p className="subtitle success-copy">
           Si me aceptaste la cita, puedes cerrar esta pagina 😄.
           <br />
-          Si la rechazaste. Felicidades fuiste infectada por una ransomware!.
+          Si la rechazaste entonces fuiste infectada por un virus de troya, o troyano(practicamente boliviano), perdon pero no me dejaste otra opcion.
           <br />
-          Na mentira 😜</p>
+          Na mentira 😜
+          <br />
+          Si tienes alguna duda, escribeme 🤙
+        </p>
         <button className="yes-button p-1" onClick={reloadBtn}>
           Volver a empezar (Por si cambiaste de opinion.)<span>↻</span>
         </button>
       </>}
     </section>
-    <footer>hecho con cariño, especialmente para ti.</footer>
+    <footer>hecho con cariño, especialmente para ti {name_love}.</footer>
   </main>
 }

@@ -9,7 +9,7 @@ export default function ModalSuccessAlex({ onClose }: { onClose: () => void }) {
             'noopener,noreferrer'
         );
         onClose();
-        changeScreen("success");
+        changeScreen("plans");
     }
 
     return (
@@ -20,7 +20,7 @@ export default function ModalSuccessAlex({ onClose }: { onClose: () => void }) {
             <section onClick={(e) => e.stopPropagation()}
                 className="flex flex-col gap-5">
                 <h1 className="bi bi-chat-heart"></h1>
-                <span>Escribele al whatsapp para quedar mejor.</span>
+                <span></span>
 
                 <button onClick={handleOk} className="
                 yes-button space-x-1

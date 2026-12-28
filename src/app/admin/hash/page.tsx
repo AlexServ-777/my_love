@@ -8,13 +8,35 @@ type form = {
 }
 export default function PageHashText() {
     const { handleSubmit, register } = useForm<form>();
-    const [textHashed, setTextHashed] = useState('');
+    const [textHashed, setTextHashed] = useState('xd');
+    const [copyMessage, setCopyMessage] = useState('');
     const encriptText = (data: form) => {
         const url = process.env.NEXT_PUBLIC_domain;
         const hashed = btoa(data.text);
         const url_share = `${url}/home?content=${hashed}`
         setTextHashed(url_share);
+        setCopyMessage('');
     }
+    const copyLink = async () => {
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(textHashed);
+            } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = textHashed;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                const copied = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (!copied) throw new Error('Copy is unavailable');
+            }
+            setCopyMessage('¡Enlace copiado!');
+        } catch {
+            setCopyMessage('No se pudo copiar. Selecciona el enlace y cópialo manualmente.');
+        }
+    };
     return (
         <div className="flex justify-center items-center h-screen w-screen">
             <section className="bg-white/10 flex flex-col gap-5  rounded-2xl p-10">
@@ -32,7 +54,9 @@ export default function PageHashText() {
                             <textarea readOnly
                                 value={textHashed} />
                             <button
-                                onClick={() => navigator.clipboard.writeText(textHashed)}>📄</button>
+                                type="button"
+                                onClick={copyLink}>📄</button>
+                            {copyMessage && <p role="status">{copyMessage}</p>}
                         </div>
                         :
                         <span key={2}>Resultado Aca:</span>

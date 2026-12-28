@@ -13,14 +13,14 @@ export default function ModalNegatePayment(
                 </div>
                 <p className="mb-3 text-xs font-bold tracking-[0.24em] text-violet-200">MENSAJE DE ADVERTENCIA</p>
                 <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-                    No puedo permitir eso.<br />Selecciona otra opción.
+                    No puedo permitir eso.<br />Selecciona otra opción xfis.
                 </h2>
                 <p className="mt-5 max-w-sm text-sm leading-6 text-violet-100/80">
                     Esta cita viene con una condición muy importante: que la aceptes con una sonrisa.
                     Lo demás lo resolvemos juntos. ✨
                 </p>
                 <div className="my-7 h-px w-24 bg-gradient-to-r from-transparent via-pink-300 to-transparent" />
-                <p className="mb-6 text-xs italic text-pink-200">“Porque los mejores planes se disfrutan de a dos.”</p>
+                <p className="mb-6 text-xs italic text-pink-200">“Porque los mejores planes se disfrutan de a dos xd”</p>
                 <button
                     type="button"
                     onClick={onClose}

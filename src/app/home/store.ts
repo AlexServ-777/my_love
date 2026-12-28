@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type Screen = "start" | "question" | "processing" | "payment" | "success";
+type Screen = "start" | "question" | "processing" | "payment" | 'plans' | "success";
 
 interface store {
     screen: Screen,
