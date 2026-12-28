@@ -10,5 +10,11 @@ export async function POST(request: Request) {
   const plan = readText(body?.plan);
   const regalo = readText(body?.regalo);
   if (!nombre || !plan || !regalo) return Response.json({ error: "Completa los datos de la cita." }, { status: 400 });
-  return Response.json({ id: crearCita({ nombre, plan, regalo }) }, { status: 201 });
+  try {
+    const result = await crearCita({ nombre, plan, regalo });
+    return Response.json({ id: result.insertId }, { status: 201 });
+  } catch (error) {
+    console.error("No se pudo guardar la cita", error);
+    return Response.json({ error: "No se pudo conectar con la base de datos." }, { status: 503 });
+  }
 }
